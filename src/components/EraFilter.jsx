@@ -4,7 +4,7 @@ import { SetlistContext } from "../App";
 export default function EraFilter(props) {
   const { state, dispatch } = useContext(SetlistContext);
   return (
-    <fieldset>
+    <fieldset className="field">
       <legend>Era</legend>
       <select
         name="era"
@@ -23,9 +23,9 @@ export default function EraFilter(props) {
         <option value="1995">90s</option>
         <option value="2005">2000s</option>
         <option value="2015">2010s</option>
-        {/* <option value="Any" defaultValue>
+        {/* <option value="Any">
           Any
-        </option> */} (can't handle non numeric inputs atm)
+        </option> */}
       </select>
     </fieldset>
   );

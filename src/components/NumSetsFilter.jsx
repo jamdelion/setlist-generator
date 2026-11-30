@@ -1,34 +1,30 @@
-import React, { useContext, useState } from "react";
+import React, { useContext } from "react";
 import { SetlistContext } from "../App";
 
-export default function NumSetsFilter(props) {
-  const { state, dispatch } = useContext(SetlistContext);
-  const [checked, setChecked] = useState(true);
+const NUM_OF_SETS = [1, 2, 3];
 
-  const numOfSets = [1, 2, 3];
+export default function NumSetsFilter() {
+  const { state, dispatch } = useContext(SetlistContext);
 
   return (
-    <fieldset>
+    <fieldset className="field">
       <legend>Number of sets</legend>
-      {numOfSets.map((num) => (
-        <label htmlFor={num}>
-          {num}
-          <input
-            defaultChecked={checked}
-            onChange={() => setChecked(!checked)}
-            type='radio'
-            name='categories'
-            id={num}
-            key={num}
-            value={num}
-            onClick={(e) =>
-              dispatch({
-                type: "NUM_SETS_CHANGED",
-                payload: e.target.value,
-              })}
-          />
-        </label>
-      ))}
+      <div className="segmented" role="radiogroup">
+        {NUM_OF_SETS.map((num) => (
+          <label key={num} className={state.numSets === num ? "on" : ""}>
+            <input
+              type="radio"
+              name="num-sets"
+              value={num}
+              checked={state.numSets === num}
+              onChange={() =>
+                dispatch({ type: "NUM_SETS_CHANGED", payload: num })
+              }
+            />
+            {num}
+          </label>
+        ))}
+      </div>
     </fieldset>
   );
 }

@@ -1,4 +1,4 @@
-import React, { useState, useReducer, createContext } from "react";
+import React, { useReducer, createContext } from "react";
 import SpankyLogo from "./spanky_transparent.png";
 import "./App.css";
 import GigLengthFilter from "./components/GigLengthFilter";
@@ -11,7 +11,8 @@ import EraFilter from "./components/EraFilter";
 
 const initialState = {
   gigLength: 90,
-  numSets: 3,
+  customGigLength: 75,
+  numSets: 1,
   vibe: "Chilled",
   famFriendly: 0, // -5, 0 or 5
   bangersOnly: 1,
@@ -24,6 +25,8 @@ function setlistReducer(state, action) {
   switch (action.type) {
     case "GIG_LENGTH_CHANGED":
       return { ...state, gigLength: action.payload };
+    case "CUSTOM_GIG_LENGTH_CHANGED":
+      return { ...state, customGigLength: action.payload };
     case "NUM_SETS_CHANGED":
       return { ...state, numSets: action.payload };
     case "VIBE_CHANGED":
@@ -48,60 +51,45 @@ export const SetlistContext = createContext();
 function App() {
   const [state, dispatch] = useReducer(setlistReducer, initialState);
 
-  // console.log("state", state);
+  const generate = (random) => {
+    dispatch({ type: "RANDOM_SETLIST_WANTED", payload: random });
+    dispatch({ type: "SETLIST_GENERATED", payload: true });
+  };
 
   return (
     <div className="App">
-      <header className="App-container">
-        <img src={SpankyLogo} className="App-logo" alt="logo" />
-        <h1>Setlist Generator</h1>
-        {state.setlistGenerated ? (
-          <section>
-            <h2>Set List</h2>
-            <SetlistContext.Provider value={{ state, dispatch }}>
-              <SetList />
-            </SetlistContext.Provider>
-            <button
-              onClick={() => {
-                // show form again
-                dispatch({ type: "SETLIST_GENERATED", payload: false });
-              }}
-            >
-              Return to form
-            </button>
-          </section>
-        ) : (
-          <>
-            <form className="App-form">
-              <SetlistContext.Provider value={{ state, dispatch }}>
-                <GigLengthFilter />
-                <VibeFilter />
-                <NumSetsFilter />
-                <FriendlySlider />
-                <KnownTunesFilter />
-                <EraFilter />
-              </SetlistContext.Provider>
-            </form>
-            <button
-              onClick={() => {
-                dispatch({ type: "RANDOM_SETLIST_WANTED", payload: false });
-                dispatch({ type: "SETLIST_GENERATED", payload: true });
-              }}
-            >
-              Generate Setlist
-            </button>
-          </>
-        )}
+      <main className="App-container">
+        <header className="App-header no-print">
+          <img src={SpankyLogo} className="App-logo" alt="Colonel Spanky's Love Ensemble" />
+          <h1>Setlist Generator</h1>
+          <p className="tagline">Build tonight's set in a few clicks.</p>
+        </header>
 
-        <button
-          onClick={() => {
-            dispatch({ type: "RANDOM_SETLIST_WANTED", payload: true });
-            dispatch({ type: "SETLIST_GENERATED", payload: true });
-          }}
-        >
-          Generate Random Setlist
-        </button>
-      </header>
+        <SetlistContext.Provider value={{ state, dispatch }}>
+          {state.setlistGenerated ? (
+            <SetList />
+          ) : (
+            <>
+              <form className="App-form" onSubmit={(e) => e.preventDefault()}>
+                <GigLengthFilter />
+                <NumSetsFilter />
+                <VibeFilter />
+                <EraFilter />
+                <KnownTunesFilter />
+                <FriendlySlider />
+              </form>
+              <div className="actions">
+                <button className="btn primary" onClick={() => generate(false)}>
+                  Generate setlist
+                </button>
+                <button className="btn" onClick={() => generate(true)}>
+                  Surprise me (random)
+                </button>
+              </div>
+            </>
+          )}
+        </SetlistContext.Provider>
+      </main>
     </div>
   );
 }
