@@ -4,7 +4,7 @@ import { SetlistContext } from "../App";
 export default function VibeFilter(props) {
   const { state, dispatch } = useContext(SetlistContext);
   return (
-    <fieldset>
+    <fieldset className="field">
       <legend>Vibe</legend>
       <select
         value={state.vibe}

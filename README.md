@@ -2,18 +2,30 @@
 
 A tool to generate setlists for my band, [Colonel Spanky's Love Ensemble](https://www.colonelspankys.co.uk).
 
-### To Do:
+### Running locally
 
-- [ ] deal with "other" (add input field)
-- [ ] make default radio button be number of sets: 1
-- [ ] be able to make setlist in the optimal order (including tracks with no vocals, quiet songs, start and end with a banger etc)
-- [ ] use "song length" to adjust num of songs in set if includes short songs 
+```bash
+npm install
+npm run dev      # http://localhost:3000 (Vite prints the exact URL)
+npm run build    # production build into dist/
+npm run serve    # preview the production build
+```
+
+### Done:
+
+- [x] deal with "other" (add input field)
+- [x] make default radio button be number of sets: 1
+- [x] order the setlist: open and close on bangers, quiet songs / no-vocal tracks spaced through the middle
+- [x] use "song length" (plus 30s changeover per song) to fill the gig time
+- [x] print setlist button
+- [x] drag songs to reorder setlist (or use the arrows)
+- [x] summary/count at bottom of approx how long setlist is/how many songs
 
 ### Ideas:
 
-- [ ] print setlist button
-- [ ] drag songs to reorder setlist
-- [ ] summary/count at bottom of approx how long setlist is/how many songs 
+- [ ] make "vibe" actually influence song choice
+- [ ] song requests that are guaranteed to appear
+
 ### Created with:
 
 <img style="margin: 10px" src="https://profilinator.rishav.dev/skills-assets/react-original-wordmark.svg" alt="React" height="50" />  
